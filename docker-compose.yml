@@ -1,0 +1,15 @@
+services:
+  tacplus:
+    container_name: tacplus
+    image: arthurcadore/my-tacplus:1.0.0
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+    volumes:
+      - ./config/tac_plus.conf:/etc/tacacs/tac_plus.conf
+      - ./logs:/var/log/tacacs
+    restart: unless-stopped
+    ports:
+      - "49:49/tcp"
+      - "49:49/udp"
+    user: '0'
